@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลภาพยนตร์</title>
+</head>
+<body>
+    <div class="container">
+        <h1>ข้อมูลภาพยนตร์</h1>
+        
+        {% if movies %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>mid</th>
+                    <th>m_name</th>
+                    <th>release_date</th>
+                    <th>genre</th>
+                    <th>country</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for movie in movies %}
+                <tr>
+                    <td>{{ movie.mid }}</td>
+                    <td>{{ movie.m_name }}</td>
+                    <td>{{ movie.release_date }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td>{{ movie.country }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">ไม่พบข้อมูลภาพยนตร์</p>
+        {% endif %}
+        
+        <a href="/" class="back-button">กลับ</a>
+    </div>
+</body>
+</html>
